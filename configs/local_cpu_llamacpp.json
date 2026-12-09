@@ -1,0 +1,41 @@
+{
+  "profile_name": "local-cpu-llamacpp-and-reference-sse",
+  "engine": "llama.cpp / local_sse_reference_server",
+  "hardware": {
+    "cpu": "Local x86_64/ARM64 CPU",
+    "ram_gb": 32.0,
+    "memory_bandwidth_tb_s": 0.08
+  },
+  "model": {
+    "name": "llama-3.2-3b-instruct-q4_k_m.gguf",
+    "attention": "gqa",
+    "num_layers": 28,
+    "num_q_heads": 24,
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "weight_dtype": "int4",
+    "kv_cache_dtype": "fp16",
+    "paged_block_size": 16
+  },
+  "launch_command_llamacpp": [
+    "llama-server",
+    "-m", "models/llama-3.2-3b-instruct-q4_k_m.gguf",
+    "--ctx-size", "8192",
+    "--parallel", "4",
+    "--cont-batching",
+    "--port", "8081"
+  ],
+  "profiler_sweep_local_reference": {
+    "mode": "local",
+    "concurrency_levels": [1, 4, 8, 16],
+    "requests_per_level": 16,
+    "max_tokens": 32,
+    "reference_server_physics": {
+      "base_prefill_ms": 18.0,
+      "prefill_ms_per_concurrent": 4.5,
+      "base_decode_itl_ms": 6.0,
+      "decode_ms_per_concurrent": 0.85,
+      "fault_rate": 0.0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "profile_name": "l4-24gb-vllm-qwen25-7b-int4",
+  "engine": "vllm",
+  "hardware": {
+    "gpu": "NVIDIA L4 24GB",
+    "gpu_count": 1,
+    "vram_per_gpu_gb": 24.0,
+    "hbm_bandwidth_tb_s": 0.3,
+    "fp16_tflops": 121.0,
+    "interconnect": "PCIe Gen4"
+  },
+  "model": {
+    "name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "attention": "gqa",
+    "num_layers": 28,
+    "num_q_heads": 28,
+    "num_kv_heads": 4,
+    "head_dim": 128,
+    "weight_dtype": "int4",
+    "kv_cache_dtype": "fp8",
+    "paged_block_size": 16
+  },
+  "launch_command": [
+    "vllm", "serve", "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "--quantization", "awq_marlin",
+    "--kv-cache-dtype", "fp8",
+    "--max-model-len", "16384",
+    "--gpu-memory-utilization", "0.90",
+    "--port", "8000"
+  ],
+  "profiler_sweep": {
+    "mode": "live-api",
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "concurrency_levels": [1, 4, 8, 16],
+    "prompt_tokens": 512,
+    "max_tokens": 128,
+    "slo_targets": {
+      "ttft_p95_ms": 250.0,
+      "itl_p95_ms": 35.0
+    }
+  }
+}

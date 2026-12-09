@@ -1,0 +1,45 @@
+{
+  "profile_name": "a100-80gb-sglang-deepseek-mla",
+  "engine": "sglang",
+  "hardware": {
+    "gpu": "NVIDIA A100 SXM4 80GB",
+    "gpu_count": 1,
+    "vram_per_gpu_gb": 80.0,
+    "hbm_bandwidth_tb_s": 2.039,
+    "fp16_tflops": 312.0,
+    "interconnect": "PCIe Gen4 / NVLink 3.0"
+  },
+  "model": {
+    "name": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+    "attention": "mla",
+    "num_layers": 27,
+    "num_q_heads": 16,
+    "num_kv_heads": 16,
+    "head_dim": 128,
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "weight_dtype": "fp16",
+    "kv_cache_dtype": "fp16",
+    "paged_block_size": 16
+  },
+  "launch_command": [
+    "python3", "-m", "sglang.launch_server",
+    "--model-path", "deepseek-ai/DeepSeek-V2-Lite-Chat",
+    "--tp", "1",
+    "--mem-fraction-static", "0.88",
+    "--chunked-prefill-size", "4096",
+    "--radix-attention",
+    "--port", "30000"
+  ],
+  "profiler_sweep": {
+    "mode": "live-api",
+    "endpoint": "http://127.0.0.1:30000/v1/chat/completions",
+    "concurrency_levels": [1, 4, 8, 16],
+    "prompt_tokens": 2048,
+    "max_tokens": 256,
+    "slo_targets": {
+      "ttft_p95_ms": 400.0,
+      "itl_p95_ms": 30.0
+    }
+  }
+}
