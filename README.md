@@ -1,5 +1,9 @@
 # InferLens Bench
 
+[![CI](https://github.com/mehtama1234/inferlens-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/mehtama1234/inferlens-bench/actions/workflows/ci.yml)
+
+[Portfolio Hub](https://mehtama1234.github.io/ai-engineering-portfolio/) · [Flagship Showcase](https://mehtama1234.github.io/ai-engineering-portfolio/flagships.html) · [12-Slide Deck](https://mehtama1234.github.io/ai-engineering-portfolio/deck.html) · [1-Page Brief](https://mehtama1234.github.io/ai-engineering-portfolio/one-pager.html) · [Live Production Mesh](https://github.com/mehtama1234/ai-platform-mesh)
+
 **Area 04: Inference & Serving — Multi-Upstream LLM Router, Streaming TTFT/ITL Profiler, KV-Cache Roofline Planner, and Serving Benchmark Suite.**
 
 InferLens Bench is a standalone Python package for operating and benchmarking OpenAI-compatible LLM inference backends (`vLLM`, `SGLang`, `llama.cpp`, `Ollama`, or hosted APIs). It combines a latency- and cost-aware routing gateway, an async Server-Sent Events (SSE) profiler, and an analytical KV-cache/roofline calculator to validate live measurements against hardware ceilings.
