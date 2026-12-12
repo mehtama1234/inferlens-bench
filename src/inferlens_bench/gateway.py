@@ -34,6 +34,7 @@ from .router import (
     NoHealthyBackendError,
     Priority,
 )
+from .s2s_ui import mount_s2s
 
 
 class KVPlanRequest(BaseModel):
@@ -394,6 +395,7 @@ def create_gateway_app(router: MultiUpstreamRouter | None = None) -> FastAPI:
     active_router = router or MultiUpstreamRouter(default_backends_from_env())
     app = FastAPI(title="InferLens Bench Gateway", version="0.1.0")
     app.state.router = active_router
+    mount_s2s(app)
 
     @app.get("/", response_class=HTMLResponse)
     async def dashboard() -> HTMLResponse:

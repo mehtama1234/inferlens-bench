@@ -1,0 +1,55 @@
+/* InferLens S2S pages: self-hosted fonts (OFL, see ./licenses/) + page additions on site.css */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+
+:focus-visible{outline:2px solid #211a16;outline-offset:2px}
+.hd :focus-visible,.dk :focus-visible{outline-color:#fbf8f2}
+.hero{padding:40px 0 56px}
+.hero .lead{margin-bottom:24px}
+.sheet .figfoot{align-items:flex-end}
+.tb{width:min(100%,440px)}
+.cap{font-size:13px}
+.leg{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));font:13px/1.5 'JetBrains Mono',monospace}
+.leg li{display:flex;gap:10px;align-items:baseline;min-height:28px}
+.leg .tg{font-weight:500;min-width:28px}
+.leg .focus{color:#9b4019}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tile{background:#fbf8f2;border:1px solid #dccfba;border-radius:6px;padding:16px 18px}
+.tile .v{font:400 36px/1.1 'Fraunces',serif;font-variant-numeric:tabular-nums lining-nums;margin-top:6px;overflow-wrap:anywhere}
+.tile .u{font:13px 'JetBrains Mono',monospace;color:#54493f}
+.secHead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.state{min-height:120px}
+.state .skel{min-height:140px}
+.ghostline{font:500 13px 'JetBrains Mono',monospace;color:#54493f}
+.hatch{border:1.5px dashed #8f7d69;border-radius:6px;padding:16px 20px;background-color:#f4ede1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 10L10 -2M6 10L10 6M-2 2L2 -2' stroke='%238f7d69' stroke-opacity='.35'/%3E%3C/svg%3E")}
+.hatch p{margin:6px 0 0;color:#54493f;max-width:70ch}
+.notice p{margin:0}
+.err-box{border-color:#9b4019}
+.err-box strong{color:#9b4019}
+.tbl-wrap td,.tbl-wrap th{white-space:nowrap}
+.tbl-wrap td.wrap{white-space:normal;min-width:180px}
+.pill{font:500 13px 'JetBrains Mono',monospace;border:1.5px solid currentColor;border-radius:6px;padding:2px 8px;display:inline-block}
+.pill.open,.pill.half_open{color:#9b4019}
+form.kv{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
+form.kv input[type=number]{font:400 16px 'Inter Tight',sans-serif;color:#211a16;background:#fbf8f2;border:1.5px solid #211a16;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}
+.kvfig{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end}
+.kvfig figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.kvfig figcaption{font:13px/1.4 'JetBrains Mono',monospace;text-align:center}
+.kvfig .focus figcaption{color:#9b4019}
+dl.kvd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px;margin:0}
+dl.kvd div{border-top:1px solid #dccfba;padding-top:8px}
+dl.kvd dt{font:13px 'JetBrains Mono',monospace;color:#54493f}
+dl.kvd dd{margin:4px 0 0;font:400 24px/1.2 'Fraunces',serif;font-variant-numeric:tabular-nums lining-nums}
+.ev{display:grid;gap:24px}
+.ev .card blockquote{margin:0;border-left:3px solid #9b4019;padding:4px 0 4px 12px;font-size:15px;overflow-wrap:anywhere}
+.ev code,.cite{font:13px/1.5 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.ev .cite{color:#54493f}
+.ev ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.foot-lic a{color:#ece4d5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hd a,.hd .brand{color:#fbf8f2}.hd a:hover{color:#e3b98f}
+.floor-wrap svg{max-height:min(64vh,620px);margin:0 auto}

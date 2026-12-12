@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV cache planner</title>
+<meta name="description" content="Analytical KV-cache and roofline plan from POST /v1/kv-plan.">
+<link rel="stylesheet" href="/s2s/static/s2s-tokens.css">
+<link rel="stylesheet" href="/s2s/static/site.css">
+<link rel="stylesheet" href="/s2s/static/s2s.css">
+<script src="/s2s/static/s2s-kit.js" defer></script>
+<script src="/s2s/static/app.js" defer></script>
+</head>
+<body data-page="kv">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+<a class="brand" href="/s2s/">INFERLENS · S2S</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="/s2s/">Overview</a></li>
+<li><a href="/s2s/kv" aria-current="page">KV planner</a></li>
+<li><a href="/s2s/evidence">Evidence</a></li>
+<li><a href="/">Classic desk</a></li>
+</ul>
+</div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">DWG IL-02 · POST /v1/kv-plan</p>
+<h1>Memory, <em>budgeted</em> before launch.</h1>
+<p class="lead">Ask the gateway's analytical planner how much KV cache a batch needs and whether prefill and decode are compute or memory bound. Model and hardware use the server's default preset.</p>
+<form class="kv" id="kvform" novalidate>
+<div class="field"><label for="seq_len">Context length</label><input type="number" id="seq_len" name="seq_len" value="8192" min="1" max="2000000" required></div>
+<div class="field"><label for="prompt_tokens">Prompt tokens</label><input type="number" id="prompt_tokens" name="prompt_tokens" value="1024" min="1" max="2000000" required></div>
+<div class="field"><label for="batch_size">Batch size</label><input type="number" id="batch_size" name="batch_size" value="16" min="1" max="4096" required></div>
+<div class="field"><label for="paged_block_size">Page block</label><input type="number" id="paged_block_size" name="paged_block_size" value="16" min="1" max="1024" required></div>
+<div class="field"><label for="weight_dtype">Weights</label><select id="weight_dtype" name="weight_dtype"><option>fp16</option><option>bf16</option><option selected>fp8</option><option>int8</option><option>int4</option></select></div>
+<div class="field"><label for="kv_dtype">KV cache</label><select id="kv_dtype" name="kv_dtype"><option>fp16</option><option>bf16</option><option selected>fp8</option><option>int8</option><option>int4</option></select></div>
+<div class="field"><button class="cta" type="submit">Compute plan</button></div>
+</form>
+<p class="cap" id="kv-status" role="status" style="margin:12px 0 24px">Nothing sent yet.</p>
+<div class="state" id="kv-body" data-state="empty"><div class="notice ghostbox"><p>No plan computed yet · nothing sent. Choose values and press Compute plan.</p></div></div>
+</div></section>
+</main>
+<footer class="ft dk"><div class="wrap">
+<div><p class="eyebrow">InferLens Bench · Sense to Silicon</p><p>Every figure on these pages is read live from this gateway. Unknowns are drawn as dashed ghosts.</p></div>
+<div><p class="eyebrow">Endpoints</p><ul><li><a href="/health">/health</a></li><li><a href="/v1/backends">/v1/backends</a></li><li><a href="/v1/metrics">/v1/metrics</a></li><li><a href="/s2s/api/evidence">/s2s/api/evidence</a></li></ul></div>
+<div class="foot-lic"><p class="eyebrow">Fonts · SIL OFL 1.1</p><ul><li><a href="/s2s/static/licenses/OFL-fraunces.txt">Fraunces</a></li><li><a href="/s2s/static/licenses/OFL-inter-tight.txt">Inter Tight</a></li><li><a href="/s2s/static/licenses/OFL-jetbrains-mono.txt">JetBrains Mono</a></li></ul></div>
+</div></footer>
+</body>
+</html>
