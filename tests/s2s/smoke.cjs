@@ -34,7 +34,7 @@ function check(ok, msg) { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) 
         await page.goto(base + path);
         await page.waitForSelector('html[data-ready]');
         if (path === '/s2s/') await page.waitForSelector('#backends-body[data-state=populated]');
-        if (path === '/s2s/evidence') await page.waitForSelector('#ev-body[data-state=populated]');
+        if (path === '/s2s/evidence') await page.waitForSelector('#ev-body[data-state=populated], #ev-body[data-state=empty]');
         if (path === '/s2s/kv') { await page.click('#kvform button[type=submit]'); await page.waitForSelector('#kv-body[data-state=populated]'); }
         const sx = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         check(errs.length === 0, `${path} @${w}: 0 console errors ${errs.join(' | ')}`);

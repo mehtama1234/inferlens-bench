@@ -20,12 +20,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 PAGES = {"": "index.html", "kv": "kv.html", "evidence": "evidence.html"}
 
 
-def _find(rel: str, needle: str) -> dict[str, Any] | None:
+def _find(rel: str, needle: str, exact: bool = False) -> dict[str, Any] | None:
     path = REPO_ROOT / rel
     if not path.is_file():
         return None
     for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if needle in line:
+        if (line.strip() == needle) if exact else (needle in line):
             text = line.strip()
             at = text.find(needle)
             if len(text) > 240:
@@ -60,7 +60,7 @@ def build_evidence(app: FastAPI) -> list[dict[str, Any]]:
         {
             "id": "quality-tier",
             "title": "The 'quality' tier is advertised but not configured",
-            "claim": [_find("README.md", "- `X-InferLens-Tier: fast | balanced | quality`")],
+            "claim": [_find("README.md", "- `X-InferLens-Tier: fast | balanced | quality`", exact=True)],
             "code": [
                 _find("src/inferlens_bench/gateway.py", 'tier="fast"'),
                 _find("src/inferlens_bench/gateway.py", 'tier="balanced"'),
