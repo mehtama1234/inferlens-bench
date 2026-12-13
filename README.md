@@ -14,7 +14,7 @@ InferLens Bench is a standalone Python package for operating and benchmarking Op
 
 | Module | Purpose |
 |---|---|
-| `src/inferlens_bench/router.py` | EWMA latency-aware multi-upstream router with per-backend 3-state circuit breaker (`closed` / `open` / `half_open`), monotonic token-bucket rate limiter, priority admission queue (`high` / `normal` / `low`), cost-aware routing tiers (`fast` / `balanced` / `quality`), and automated failover on HTTP 429/5xx/timeouts (both JSON and SSE streaming). |
+| `src/inferlens_bench/router.py` | EWMA latency-aware multi-upstream router with per-backend 3-state circuit breaker (`closed` / `open` / `half_open`), monotonic token-bucket rate limiter, priority admission queue (`high` / `normal` / `low`), cost-aware routing tiers (`fast` / `balanced` / `quality`), and automated failover on HTTP 429/5xx/timeouts (JSON requests, and SSE streams before the first byte; mid-stream errors are not failed over). |
 | `src/inferlens_bench/profiler.py` | Async SSE streaming profiler (`httpx.AsyncClient`) measuring exact **TTFT**, **ITL (p50/p95/p99)**, **E2E latency**, **tokens/sec throughput**, and **$/1M tokens** across concurrency sweeps (`1, 4, 8, 16`). Includes `local_sse_reference_server` with configurable prefill/decode queueing and 503 fault injection. |
 | `src/inferlens_bench/kv_model.py` | Analytical KV-cache memory planner (MHA/GQA/MQA/MLA, FP16/BF16/FP8/INT4, PagedAttention block fragmentation) and GPU roofline calculator (compute vs. HBM bandwidth ridge point, theoretical TTFT/ITL floors). |
 | `src/inferlens_bench/gateway.py` | FastAPI OpenAI-compatible gateway (`POST /v1/chat/completions`, `GET /v1/backends`, `GET /v1/metrics`, `POST /v1/kv-plan`, `GET /health`) and a zero-CDN Signal-Desk Serving & Pareto Dashboard at `GET /`. |
@@ -41,7 +41,7 @@ inferlens-bench serve --host 127.0.0.1 --port 8080
 ```
 
 Configure custom upstreams via `INFERLENS_BACKENDS_JSON` (JSON list of `BackendConfig` objects) and steer requests with optional headers:
-- `X-InferLens-Tier: fast | balanced | quality`
+- `X-InferLens-Tier: fast | balanced | quality` (the default backends define only `fast` and `balanced`; a tier with no matching backend falls back to all backends)
 - `X-InferLens-Priority: high | normal | low`
 - `X-InferLens-Max-Cost: 0.50` (USD blended per 1M tokens)
 
@@ -69,11 +69,11 @@ Roofline: Prefill=compute_bound (AI=25125.4, TTFT floor=584.49 ms) | Decode=memo
 
 ---
 
-## Measured Benchmark Results
+## Reference Benchmark Results
 
 ### A. `local_sse_reference_server` (Deterministic Local Reference Sweep)
 
-Command executed on this machine (Windows, Python 3.12, loopback TCP uvicorn SSE server):
+Reported from a developer run (Windows, Python 3.12, loopback TCP uvicorn SSE server); the run's JSON output is not committed to this repo, so re-run with `--json-out` to reproduce:
 
 ```bash
 inferlens-bench profile --mode local --concurrency 1,4,8,16 --requests 16 --max-tokens 32
