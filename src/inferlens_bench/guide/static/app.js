@@ -1,4 +1,4 @@
-/* InferLens S2S pages. Every number comes from the gateway's own endpoints. */
+/* InferLens Guide pages. Every number comes from the gateway's own endpoints. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -43,11 +43,11 @@
       { variant: 'gate', tag: 'C1', name: 'Client · OpenAI-compatible request' },
       { variant: 'building', tag: 'G2', name: 'Gateway · gateway.py', href: '/' },
       { variant: 'tower', tag: 'R3', name: 'Router · router.py', focus: true, href: '#backends' },
-      { variant: 'sheets', tag: 'K4', name: 'KV planner · kv_model.py', href: '/s2s/kv' }
+      { variant: 'sheets', tag: 'K4', name: 'KV planner · kv_model.py', href: '/guide/kv' }
     ];
     var row1 = be.length ? be.map(function (b, i) { return { variant: 'container', tag: 'B' + (i + 1), name: b.name, href: '#backends' }; })
       : [{ ghost: true, tag: 'B?', name: 'No backend configured' }];
-    row1.push({ ghost: true, tag: 'P' + (n + 1), name: 'Profiler · CLI only, not wired to the gateway', href: '/s2s/evidence' });
+    row1.push({ ghost: true, tag: 'P' + (n + 1), name: 'Profiler · CLI only, not wired to the gateway', href: '/guide/evidence' });
     var cols = Math.max(4, row1.length);
     var best = be.length ? Math.min.apply(null, be.map(function (b) { return b.ewma_latency_ms; })) : null;
     var m = metrics || {};
@@ -56,7 +56,7 @@
       { n: 2, label: 'Failovers', value: m.total_failovers == null ? NW : fmt(m.total_failovers, 0), x: 72, y: 20, z: 110, dx: 120, dy: -50, len: 24 },
       { n: 3, label: 'Queued', value: m.admission_queued == null ? NW : fmt(m.admission_queued, 0), x: 72, y: 50, z: 60, dx: 170, dy: -20, len: 24 }
     ] : null;
-    return S2S.floor({ cols: cols, G: 96, rows: [row0, row1], leaders: leaders, padL: 16, padR: 16, padTop: 150, extraR: wide ? 230 : 0,
+    return Guide.floor({ cols: cols, G: 96, rows: [row0, row1], leaders: leaders, padL: 16, padR: 16, padTop: 150, extraR: wide ? 230 : 0,
       alt: 'Scale model of the InferLens gateway: client, gateway, router in rust, KV planner, ' + be.length + ' live backend(s) and a ghost profiler.' });
   }
   function legendHTML(backends, metrics) {
@@ -93,7 +93,7 @@
     function wide() { return window.matchMedia('(min-width:1200px)').matches; }
     function draw() { fig.innerHTML = floorSVG(state.be, state.m, wide()); leg.innerHTML = legendHTML(state.be, state.m); }
     function title(h, ver) {
-      tb.innerHTML = S2S.svg('titleblock', { w: 440, dwg: 'IL-01 GATEWAY', rev: ver ? 'v' + ver : NW, scale: '1 : MODULE', status: h ? String(h.status).toUpperCase() + ' · ' + h.backends_count + ' BE' : 'OFFLINE' });
+      tb.innerHTML = Guide.svg('titleblock', { w: 440, dwg: 'IL-01 GATEWAY', rev: ver ? 'v' + ver : NW, scale: '1 : MODULE', status: h ? String(h.status).toUpperCase() + ' · ' + h.backends_count + ' BE' : 'OFFLINE' });
     }
     function refresh() {
       var hp = getJSON('/health').catch(function () { return null; });
@@ -115,9 +115,9 @@
     var max = Math.max(p.usable_vram_gb, 1);
     var out = parts.map(function (x) {
       var h = Math.max(6, Math.round(140 * x[1] / max));
-      return '<figure' + (x[2] ? ' class="focus"' : '') + '>' + S2S.svg('block', { a: 64, b: 48, h: h, focus: !!x[2], sx: 3, sy: 2, sz: 1, alt: x[0] + ' ' + fmt(x[1]) + ' GiB' }) + '<figcaption>' + esc(x[0]) + '<br>' + fmt(x[1]) + ' GiB</figcaption></figure>';
+      return '<figure' + (x[2] ? ' class="focus"' : '') + '>' + Guide.svg('block', { a: 64, b: 48, h: h, focus: !!x[2], sx: 3, sy: 2, sz: 1, alt: x[0] + ' ' + fmt(x[1]) + ' GiB' }) + '<figcaption>' + esc(x[0]) + '<br>' + fmt(x[1]) + ' GiB</figcaption></figure>';
     }).join('');
-    out += '<figure>' + S2S.svg('block', { a: 64, b: 48, h: Math.max(6, Math.round(140 * spare / max)), sx: 3, sy: 2, sz: 1, alt: 'Unallocated headroom ' + fmt(spare) + ' GiB' }) + '<figcaption>Headroom<br>' + fmt(spare) + ' GiB</figcaption></figure>';
+    out += '<figure>' + Guide.svg('block', { a: 64, b: 48, h: Math.max(6, Math.round(140 * spare / max)), sx: 3, sy: 2, sz: 1, alt: 'Unallocated headroom ' + fmt(spare) + ' GiB' }) + '<figcaption>Headroom<br>' + fmt(spare) + ' GiB</figcaption></figure>';
     return '<div class="kvfig">' + out + '</div>';
   }
   function kvResult(d) {
@@ -162,7 +162,7 @@
   }
   function evidencePage() {
     var el = $('#ev-body');
-    load(el, function () { return getJSON('/s2s/api/evidence'); }, evidenceHTML, 'No catches found: README and code agree on every checked claim.')
+    load(el, function () { return getJSON('/guide/api/evidence'); }, evidenceHTML, 'No catches found: README and code agree on every checked claim.')
       .then(function (d) { if (!d && /404/.test(el.textContent)) el.innerHTML = '<div class="hatch"><span class="ghostline">' + NW + '</span><p>The source tree is not next to this install, so README and code cannot be compared here. Run the gateway from a checkout.</p></div>'; });
   }
 

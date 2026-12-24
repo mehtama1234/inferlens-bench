@@ -32,7 +32,7 @@ inferlens-bench = "inferlens_bench.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-inferlens_bench = ["s2s/*.html", "s2s/static/*", "s2s/static/fonts/*", "s2s/static/licenses/*"]
+inferlens_bench = ["guide/*.html", "guide/static/*", "guide/static/fonts/*", "guide/static/licenses/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

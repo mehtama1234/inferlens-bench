@@ -1,5 +1,5 @@
-/* Sense to Silicon drawing kit — SVG primitives as plain JS.
-   S2S.svg(part, props) -> SVG markup string. S2S.floor(opts) -> composed factory floor.
+/* drawing kit — SVG primitives as plain JS.
+   Guide.svg(part, props) -> SVG markup string. Guide.floor(opts) -> composed factory floor.
    Iso projection 30°: x = (X - Y)·cos30, y = (X + Y)·sin30 - Z. Text >= 12px at 1:1. */
 (function (root) {
   'use strict';
@@ -28,7 +28,7 @@
       (o.st ? ' font-style="' + o.st + '"' : '') + ' fill="' + (o.fill || T.ink) + '" text-anchor="' + (o.anchor || 'start') + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') +
       (o.cls ? ' class="' + o.cls + '"' : '') + ' style="font-variant-numeric:tabular-nums lining-nums">' + esc(t) + '</text>');
   };
-  Ctx.prototype.clip = function (d) { var id = 's2s' + (++uid); this.defs.push('<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>'); return id; };
+  Ctx.prototype.clip = function (d) { var id = 'guide' + (++uid); this.defs.push('<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>'); return id; };
   Ctx.prototype.raw = function (s) { this.out.push(s); };
   Ctx.prototype.svg = function (w, h, label, cls) {
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + f1(w) + ' ' + f1(h) + '" width="' + f1(w) + '" height="' + f1(h) + '" role="img" aria-label="' + esc(label) + '"' + (cls ? ' class="' + cls + '"' : '') + ' style="overflow:visible;max-width:100%;height:auto">' +
@@ -210,7 +210,7 @@
       return c.svg(280, 330, label + ': ' + rv + ' ' + unit + ', flip point ' + flip + ', ' + stamp);
     },
     titleblock: function (o) {
-      var w = +o.w || 440, c = new Ctx(), cells = [['DWG', o.dwg || 'S2S-000'], ['REV', o.rev || 'A'], ['SCALE', o.scale || 'NTS'], ['STATUS', o.status || 'DRAFT']], cw = [0.34, 0.14, 0.2, 0.32], xx = 0, dv = '';
+      var w = +o.w || 440, c = new Ctx(), cells = [['DWG', o.dwg || 'Guide-000'], ['REV', o.rev || 'A'], ['SCALE', o.scale || 'NTS'], ['STATUS', o.status || 'DRAFT']], cw = [0.34, 0.14, 0.2, 0.32], xx = 0, dv = '';
       c.sh('M0.75 0.75h' + (w - 1.5) + 'v44.5h' + -(w - 1.5) + 'Z', { fill: T.paper, stroke: T.ink, sw: 1.5 });
       cells.forEach(function (cl, i) { if (i) dv += 'M' + f1(xx) + ' 0.75V45.25'; c.tx(xx + 8, 16, cl[0], { fs: 12, fill: T.muted, ls: 0.8 }); c.tx(xx + 8, 36, cl[1], { fs: 13, fw: 500 }); xx += cw[i] * w; });
       c.sh(dv, { stroke: T.ink, sw: 1 });
@@ -221,8 +221,8 @@
       var dx = +o.dx, dy = +o.dy, len = +o.len || 16, dir = dx >= 0 ? 1 : -1, col = o.focus ? T.rust : T.muted, c = new Ctx();
       var E = [o.x + dx, o.y + dy], F = [E[0] + len * dir, E[1]];
       c.sh(pl([[o.x, o.y], E, F]), { stroke: col, sw: o.focus ? 1.5 : 1 }); c.sh(ell(o.x, o.y, 2.5, 2.5), { fill: col });
-      c.tx(F[0] + 8 * dir, F[1] + 4.5, o.n + '  ' + o.label, { anchor: dir > 0 ? 'start' : 'end', fs: o.fs || 14, fw: 500, fill: o.focus ? T.rust : T.ink, cls: 's2s-lbl' });
-      if (o.value) c.tx(F[0] + 8 * dir, F[1] + 24, o.value, { anchor: dir > 0 ? 'start' : 'end', fs: 15, ff: SANS, fill: T.muted, cls: 's2s-lbl' });
+      c.tx(F[0] + 8 * dir, F[1] + 4.5, o.n + '  ' + o.label, { anchor: dir > 0 ? 'start' : 'end', fs: o.fs || 14, fw: 500, fill: o.focus ? T.rust : T.ink, cls: 'guide-lbl' });
+      if (o.value) c.tx(F[0] + 8 * dir, F[1] + 24, o.value, { anchor: dir > 0 ? 'start' : 'end', fs: 15, ff: SANS, fill: T.muted, cls: 'guide-lbl' });
       return c.out.join('');
     },
     detail: function (o) {
@@ -282,9 +282,9 @@
     var G = o.G || 110, cols = o.cols, rows = o.rows, nrows = rows.length, a = cols * G, b = (nrows * 2 - 1) * G;
     var W = (a + b) * CO + (o.padL || 20) + (o.padR || 20), padTop = o.padTop || 130, P0 = [(o.padL || 20) + b * CO, padTop];
     var c = new Ctx().origin(P0[0], P0[1]), out = [], k = 0, focusAt = null;
-    plate(c, 0, 0, a, b, G); out.push('<g class="s2s-fade">' + c.out.join('') + '</g>'); c.out = [];
+    plate(c, 0, 0, a, b, G); out.push('<g class="guide-fade">' + c.out.join('') + '</g>'); c.out = [];
     for (var r = 0; r < nrows - 1; r++) { box(c, 12, (2 * r + 1) * G + G / 2 - 16, 0, a - 24, 32, 6, { tone: 'esp', sx: cols * 3 }); }
-    out.push('<g class="s2s-drop" style="animation-delay:60ms">' + c.out.join('') + '</g>'); c.out = [];
+    out.push('<g class="guide-drop" style="animation-delay:60ms">' + c.out.join('') + '</g>'); c.out = [];
     var sc = o.scale || 0.86, off = (G - 72 * sc) / 2;
     rows.forEach(function (row, j) {
       row.forEach(function (s, i) {
@@ -293,17 +293,17 @@
         var g = '<g transform="translate(' + f1(anc[0]) + ' ' + f1(anc[1]) + ') scale(' + sc + ')">' + sub.out.join('') + '</g>';
         if (sub.defs.length) c.defs = c.defs.concat(sub.defs);
         var tagp = c.p(X + 72 * sc, Y + 72 * sc, 0), tw = String(s.tag).length * 8.6 + 12;
-        var tag = '<g class="s2s-tag"><path d="M' + f1(tagp[0] - tw / 2) + ' ' + f1(tagp[1] + 6) + 'h' + f1(tw) + 'v20h' + f1(-tw) + 'Z" fill="' + T.paper + '" stroke="' + (s.focus ? T.rust : T.ink) + '" stroke-width="' + (s.focus ? 1.5 : 1) + '"/><text x="' + f1(tagp[0]) + '" y="' + f1(tagp[1] + 20) + '" font-family="' + MONO.replace(/"/g, "'") + '" font-size="14" font-weight="500" text-anchor="middle" fill="' + (s.focus ? T.rust : T.ink) + '">' + esc(s.tag) + '</text></g>';
+        var tag = '<g class="guide-tag"><path d="M' + f1(tagp[0] - tw / 2) + ' ' + f1(tagp[1] + 6) + 'h' + f1(tw) + 'v20h' + f1(-tw) + 'Z" fill="' + T.paper + '" stroke="' + (s.focus ? T.rust : T.ink) + '" stroke-width="' + (s.focus ? 1.5 : 1) + '"/><text x="' + f1(tagp[0]) + '" y="' + f1(tagp[1] + 20) + '" font-family="' + MONO.replace(/"/g, "'") + '" font-size="14" font-weight="500" text-anchor="middle" fill="' + (s.focus ? T.rust : T.ink) + '">' + esc(s.tag) + '</text></g>';
         var delay = s.focus ? 140 + 24 * 45 : 140 + (k++) * 45;
         var inner = g + tag, title = '<title>' + esc(s.tag + ' ' + (s.name || '')) + '</title>';
-        out.push('<g class="s2s-drop' + (s.ghost ? ' s2s-ghost' : '') + '" style="animation-delay:' + delay + 'ms">' + (s.href ? '<a href="' + esc(s.href) + '" class="s2s-st" aria-label="' + esc(s.tag + ' ' + (s.name || '')) + '">' + title + inner + '</a>' : inner) + '</g>');
+        out.push('<g class="guide-drop' + (s.ghost ? ' guide-ghost' : '') + '" style="animation-delay:' + delay + 'ms">' + (s.href ? '<a href="' + esc(s.href) + '" class="guide-st" aria-label="' + esc(s.tag + ' ' + (s.name || '')) + '">' + title + inner + '</a>' : inner) + '</g>');
         if (s.focus) focusAt = { X: X, Y: Y, sc: sc };
       });
     });
     if (focusAt && o.leaders) {
       var lg = '';
       o.leaders.forEach(function (l) { var q = c.p(focusAt.X + l.x * focusAt.sc, focusAt.Y + l.y * focusAt.sc, l.z * focusAt.sc); lg += parts.leader({ x: q[0], y: q[1], dx: l.dx, dy: l.dy, len: l.len, n: l.n, label: l.label, value: l.value, focus: true }); });
-      out.push('<g class="s2s-fade s2s-leaders" style="animation-delay:' + (140 + 25 * 45) + 'ms">' + lg + '</g>');
+      out.push('<g class="guide-fade guide-leaders" style="animation-delay:' + (140 + 25 * 45) + 'ms">' + lg + '</g>');
     }
     var H = P0[1] + (a + b) / 2 + 30, vb = '0 0 ' + f1(W + (o.extraR || 0)) + ' ' + f1(H);
     if (focusAt) {
@@ -311,12 +311,12 @@
       if (cr) {
         var bx = [fa[0] - cr.l, fa[1] - cr.t, cr.w, cr.h];
         if (o.crop) vb = bx.map(f1).join(' ');
-        if (o.detailBox) out.push('<g class="s2s-fade"><path d="M' + f1(bx[0]) + ' ' + f1(bx[1]) + 'h' + f1(bx[2]) + 'v' + f1(bx[3]) + 'h' + f1(-bx[2]) + 'Z" fill="none" stroke="' + T.rust + '" stroke-width="3" stroke-dasharray="10 6"/><text x="' + f1(bx[0] + 8) + '" y="' + f1(bx[1] - 12) + '" font-family="' + MONO.replace(/"/g, "'") + '" font-size="64" font-weight="500" fill="' + T.rust + '">DETAIL A</text></g>');
+        if (o.detailBox) out.push('<g class="guide-fade"><path d="M' + f1(bx[0]) + ' ' + f1(bx[1]) + 'h' + f1(bx[2]) + 'v' + f1(bx[3]) + 'h' + f1(-bx[2]) + 'Z" fill="none" stroke="' + T.rust + '" stroke-width="3" stroke-dasharray="10 6"/><text x="' + f1(bx[0] + 8) + '" y="' + f1(bx[1] - 12) + '" font-family="' + MONO.replace(/"/g, "'") + '" font-size="64" font-weight="500" fill="' + T.rust + '">DETAIL A</text></g>');
       }
-      if (o.detailAt) out.push('<g class="s2s-fade" style="animation-delay:' + (140 + 26 * 45) + 'ms" transform="translate(' + o.detailAt[0] + ' ' + o.detailAt[1] + ')">' + parts.detail({ label: 'DETAIL A · 4:1', focus: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>');
+      if (o.detailAt) out.push('<g class="guide-fade" style="animation-delay:' + (140 + 26 * 45) + 'ms" transform="translate(' + o.detailAt[0] + ' ' + o.detailAt[1] + ')">' + parts.detail({ label: 'DETAIL A · 4:1', focus: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>');
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" class="s2s-floor' + (o.cls ? ' ' + o.cls : '') + '" viewBox="' + vb + '" role="img" aria-label="' + esc(o.alt || 'Factory floor scale model') + '">' + (c.defs.length ? '<defs>' + c.defs.join('') + '</defs>' : '') + out.join('') + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="guide-floor' + (o.cls ? ' ' + o.cls : '') + '" viewBox="' + vb + '" role="img" aria-label="' + esc(o.alt || 'Factory floor scale model') + '">' + (c.defs.length ? '<defs>' + c.defs.join('') + '</defs>' : '') + out.join('') + '</svg>';
   }
 
-  root.S2S = { T: T, svg: function (part, o) { return parts[part](o || {}); }, floor: floor, variants: VARIANTS, iso: CO };
+  root.Guide = { T: T, svg: function (part, o) { return parts[part](o || {}); }, floor: floor, variants: VARIANTS, iso: CO };
 })(window);
