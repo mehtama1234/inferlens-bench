@@ -1,4 +1,4 @@
-"""Sense-to-Silicon (S2S) pages served under /s2s/ by the same gateway app.
+"""Drawing Set (Guide) pages served under /guide/ by the same gateway app.
 
 Pages are static HTML that fetch the gateway's real endpoints. The evidence API reads
 the repository's own files at request time and reports exact file:line citations; when
@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-S2S_DIR = Path(__file__).resolve().parent / "s2s"
+GUIDE_DIR = Path(__file__).resolve().parent / "guide"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAGES = {"": "index.html", "kv": "kv.html", "evidence": "evidence.html"}
 
@@ -95,23 +95,23 @@ def build_evidence(app: FastAPI) -> list[dict[str, Any]]:
     return [c for c in catches if c["claim"] and c["code"]]
 
 
-def mount_s2s(app: FastAPI) -> None:
-    app.mount("/s2s/static", StaticFiles(directory=S2S_DIR / "static"), name="s2s-static")
+def mount_guide(app: FastAPI) -> None:
+    app.mount("/guide/static", StaticFiles(directory=GUIDE_DIR / "static"), name="guide-static")
 
-    @app.get("/s2s", include_in_schema=False)
-    async def s2s_root() -> RedirectResponse:
-        return RedirectResponse("/s2s/", status_code=307)
+    @app.get("/guide", include_in_schema=False)
+    async def guide_root() -> RedirectResponse:
+        return RedirectResponse("/guide/", status_code=307)
 
-    @app.get("/s2s/api/evidence", include_in_schema=False)
-    async def s2s_evidence() -> dict[str, Any]:
+    @app.get("/guide/api/evidence", include_in_schema=False)
+    async def guide_evidence() -> dict[str, Any]:
         if not (REPO_ROOT / "README.md").is_file():
             raise HTTPException(status_code=404, detail="source tree not present")
         return {"catches": build_evidence(app)}
 
-    @app.get("/s2s/{page}", include_in_schema=False)
-    @app.get("/s2s/", include_in_schema=False)
-    async def s2s_page(page: str = "") -> FileResponse:
+    @app.get("/guide/{page}", include_in_schema=False)
+    @app.get("/guide/", include_in_schema=False)
+    async def guide_page(page: str = "") -> FileResponse:
         name = PAGES.get(page)
         if name is None:
             raise HTTPException(status_code=404, detail="no such page")
-        return FileResponse(S2S_DIR / name, media_type="text/html")
+        return FileResponse(GUIDE_DIR / name, media_type="text/html")
